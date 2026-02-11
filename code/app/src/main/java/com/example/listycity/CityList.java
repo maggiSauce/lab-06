@@ -32,4 +32,14 @@ public class CityList {
         Collections.sort(list);
         return list;
     }
+
+    /**
+     * This returns whether a list contains a given City
+     * @param city
+     * @return
+     *      Returns the boolean statement if the city is in the CityList
+     */
+    public boolean hasCity(City city) {
+        return getCities().contains(city);
+    }
 }
