@@ -54,4 +54,22 @@ public class CityListTest {
         assertTrue(cityList.hasCity(mockCity()));
     }
 
+    @Test
+    void testRemoveCity() {
+        CityList cityList = mockCityList();
+        City city = mockCity();
+        cityList.removeCity(city);
+        assertFalse(cityList.hasCity(city));
+
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> {
+            cityList.removeCity(city);
+        });
+    }
+
+    @Test
+    void testCountCities() {
+        CityList cityList = mockCityList();
+        assertEquals(1, cityList.countCities());
+    }
+
 }

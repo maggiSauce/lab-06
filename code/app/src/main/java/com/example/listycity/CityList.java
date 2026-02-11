@@ -42,4 +42,24 @@ public class CityList {
     public boolean hasCity(City city) {
         return getCities().contains(city);
     }
+
+    /**
+     * this function removes a city from the CityList if it exists and throws an exception if not
+     * @param city
+     */
+    public void removeCity(City city) {
+        if (getCities().contains(city)) {
+            cities.remove(city);
+        } else {
+            throw new ArrayIndexOutOfBoundsException();
+        }
+    }
+
+    /**
+     * this function returns the number of cities in the CityList
+     * @return
+     */
+    public int countCities() {
+        return cities.size();
+    }
 }
